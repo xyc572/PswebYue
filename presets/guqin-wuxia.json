@@ -1,0 +1,21 @@
+{
+  "_label": "古风武侠 · 大气柔情",
+  "_note": "古风武侠 / 江湖抒情。你原来那段 style 是中文多行说明式，这里改成五要素英文标签（演唱语言+人声、情绪、速度、乐器、质感），换行说明合并为单行逗号流。副歌逐字重复。",
+  "style": "Mandarin Chinese wuxia folk ballad, mature female vocal, epic and solemn yet tender, 80 BPM, guzheng, dizi flute, erhu, pipa, strings pad, subtle percussion, cinematic recording",
+  "lyrics": "[Verse 1]\n一剑霜寒照九州\n半生风雨踏清秋\n马蹄踏碎红尘路\n恩怨未休\n情字难收\n\n[Verse 2]\n青山隐隐水悠悠\n红袖添香为谁留\n江湖纵有千般险\n一念温柔\n便胜所有\n\n[Chorus]\n刀光剑影\n藏不住眼底温柔\n策马天涯\n忘不了你回眸\n\n[Chorus]\n刀光剑影\n藏不住眼底温柔\n策马天涯\n忘不了你回眸\n\n[Outro]\n一剑 一酒 一知己\n一生 一世 一双人",
+  "abc": "",
+  "cot": "full",
+  "duration": 150.0,
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "seed": 4057879375,
+  "output_format": "wav32",
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

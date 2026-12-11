@@ -1,0 +1,22 @@
+{
+  "abc": "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=76\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Em\n% intro\nV: Vocal\nz12\"Em\"z4|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\nV: Ins\nz12E,zE,E,|E,2E,G,B,EGBF4G4|E6B,8z2|E,2E,G,B,EGBF4G4|\nV: Vocal\n\"Cmaj7\"z16|\nV: Ins\nE12-E3B,|\n% verse\nV: Vocal\n\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\nV: Ins\nB4zAB2A2G3FE2|E4z8zEB2|BB2B3B2A2z4zB,|EG2G2G3A2G2F2E2|\nV: Vocal\n\"Am7\"z16|\"B7\"z16|\nV: Ins\nE4z8z2B,B,-|B,2z12z2|\n% outro\nV: Vocal\n\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\nV: Ins\nE,2E,G,B,EGBF4G4|E6B,8z2|E,2E,G,B,EGBF4G4|E16|\nV: Vocal\n\"Cmaj7\"z16|\nV: Ins\nZ|\n",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "seed": 3740363146,
+  "output_format": "wav32",
+  "semantic_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.92,
+    "top_k": 60,
+    "repetition_penalty": 1.2,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  },
+  "_label": "翻唱 · 爵士重构",
+  "_group": "翻唱",
+  "_note": "同一段 abc 谱面换成爵士人声演绎，只改 style 与歌词，seed/参数与基准完全一致，便于直接 A/B。曲调与和弦进行被 abc 锁住，风格标签只影响音色、编配与咬字，不会改变旋律骨架。",
+  "style": "Jazz vocal cover, smoky female contralto, relaxed swing phrasing, 76 BPM, upright bass, brushed drums, warm Rhodes piano, intimate late-night club recording",
+  "lyrics": "[Intro]\n\n[Verse]\n街灯把影子拉得细长\n半杯咖啡还留着余香\n你哼过的那句老调子\n在唱针里转了一整晚\n月色漫过窗台的旧唱机\n谁把心事留在第七拍\n\n[Outro]\n灯还亮着\n夜还长\n那句老调\n慢慢收场",
+  "duration": 90.0
+}

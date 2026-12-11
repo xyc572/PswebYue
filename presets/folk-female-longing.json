@@ -1,0 +1,21 @@
+{
+  "_label": "女声民谣 · 思念",
+  "_note": "女声民谣 / 思念。基于历史《梦中的阿哥 你何时回村》歌词改写。五要素 style，英文标签，空 abc 让引擎自己规划谱。A/B 时保持 seed 不变。",
+  "style": "Mandarin Chinese folk ballad, gentle female vocal, clear diction, longing and tender, 76 BPM, acoustic guitar, soft erhu, sparse fingerpicked arrangement, warm intimate recording",
+  "lyrics": "[Verse 1]\n晚风吹过村口的老槐树\n我把心事藏进蓝布裙\n一盏灯亮到夜深的时候\n梦里有人轻轻喊我名\n\n[Verse 2]\n山路弯弯绕过几道田埂\n野花开了又落到清晨\n你把承诺说给那片云\n我却等到月色凉透人\n\n[Chorus]\n梦中的阿哥 你何时回村\n我守着炊烟 守着一盏灯\n山高水远 隔不断这场梦\n醒来还留有 温热的余温\n\n[Chorus 2]\n梦中的阿哥 你若在远方\n也是否望见 同一片星光\n等秋雁归来 等稻穗泛黄\n我把你的名字 唱成歌行\n\n[Outro]\n风还在吹\n门还半掩\n梦里的人\n何时靠岸",
+  "abc": "",
+  "cot": "full",
+  "duration": 150.0,
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "seed": 3740363146,
+  "output_format": "wav32",
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

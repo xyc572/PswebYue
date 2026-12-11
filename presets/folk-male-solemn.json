@@ -1,0 +1,21 @@
+{
+  "_label": "男声山歌 · 苍凉",
+  "_note": "男声山歌 / 苍凉叙事。基于历史《走吧 沿着溪水往深处走》歌词改写。副歌逐字重复，歌词量与 150 秒匹配，不再设 225 秒导致截断。",
+  "style": "Mandarin Chinese folk ballad, male baritone vocal, slow and solemn, storytelling, 76 BPM, bamboo flute, acoustic guitar, restrained percussion, open spacious recording",
+  "lyrics": "[Verse 1]\n风从崖上吹过来\n吹动你褪色的绑腿\n篝火映着年轻的脸\n把名字刻进石碑\n\n[Chorus]\n走吧 沿着溪水往深处走\n山会记得 每个不回头的人\n等天亮 等雾散开\n你把沉默 留给群山\n\n[Verse 2]\n也有老母亲\n也有心上人\n也有相思情\n也有离别恨\n\n[Chorus]\n走吧 沿着溪水往深处走\n山会记得 每个不回头的人\n等天亮 等雾散开\n你把沉默 留给群山\n\n[Outro]\n高山还在\n流水还在",
+  "abc": "",
+  "cot": "full",
+  "duration": 150.0,
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "seed": 578594813,
+  "output_format": "wav32",
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

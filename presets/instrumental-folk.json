@@ -1,0 +1,29 @@
+{
+  "_label": "纯音乐 · 民乐",
+  "_note": "纯音乐民乐。YuE2 没有 no-vocals 开关，走 instrumental adapter（data/adapters/yue2-instrumental），并把 Vocal 声部写成纯休止。歌词只保留段落标签。",
+  "style": "Instrumental Chinese folk, no vocals, no singing, 76 BPM, dizi flute, pipa, erhu, guzheng, flowing pentatonic melody, sparse arrangement, spacious recording",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "duration": 90.0,
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "seed": 12345,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "semantic_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 100,
+    "repetition_penalty": 1.2,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

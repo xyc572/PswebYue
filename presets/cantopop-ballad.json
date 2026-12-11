@@ -1,0 +1,21 @@
+{
+  "_label": "粤语抒情 · 女声",
+  "_note": "粤语（广东话）抒情慢歌。语言靠 style 里的 Cantonese / Cantopop 标签（引擎把它放进 [Tags] 段），歌词必须写粤语口语字（唔/佢/咗/嘅/冇/返嚟），不能写普通话书面语。粤语声调多、咬字难，cfg 提到 1.7、语义温度降到 0.85 更贴词；副歌逐字重复。已用 /tokenize-text 验证粤语字词正常分词。",
+  "style": "Cantonese Cantopop ballad, gentle female vocal, clear Cantonese diction, wistful and tender, 76 BPM, acoustic piano, soft strings, warm electric bass, 1990s Hong Kong pop ballad production, intimate recording",
+  "lyrics": "[Verse 1]\n路灯照住空嘅街\n我仲企喺嗰度等\n你话过返嚟嘅夜晚\n风吹散咗我哋嘅名\n\n[Verse 2]\n茶餐厅嘅灯仲未关\n杯咖啡冻咗几遍\n我冇再问你几时返\n只怕一开口会讲错话\n\n[Chorus]\n我唔知佢去咗边度\n只知月光仲照住我\n若然有一日你返嚟\n我会笑住讲 冇所谓嘅\n\n[Chorus]\n我唔知佢去咗边度\n只知月光仲照住我\n若然有一日你返嚟\n我会笑住讲 冇所谓嘅\n\n[Outro]\n灯熄咗\n街静咗\n我都惯咗",
+  "abc": "",
+  "cot": "full",
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "duration": 150.0,
+  "seed": 88123456,
+  "cfg_scale": 1.7,
+  "semantic_sampling": {
+    "temperature": 0.85,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

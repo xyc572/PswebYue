@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PswebYue Lab — YuE2 提示词实验台</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c222b; --line:#2a323d;
+    --fg:#e6edf3; --muted:#8b98a8; --accent:#4ec9b0; --accent2:#d7ba7d;
+    --danger:#f07178; --ok:#7ec87e; --warn:#e5c07b; --sse:#6f9bd1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.4px}
+  header .badge{font:11px ui-monospace,Consolas,monospace;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+  header .status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--danger)}
+  .dot.on{background:var(--ok)}
+  main{display:grid;grid-template-columns:minmax(420px,1.15fr) minmax(360px,.85fr);gap:14px;padding:14px;max-width:1500px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .card>h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:0;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--panel2);font-weight:600;display:flex;align-items:center;gap:8px}
+  .card>h2 .sp{margin-left:auto;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+  .body{padding:12px 14px}
+  label{display:block;font-size:11px;color:var(--muted);margin:0 0 4px}
+  textarea,input,select{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:7px 9px;font:12px/1.5 ui-monospace,Consolas,monospace;outline:none}
+  textarea:focus,input:focus,select:focus{border-color:var(--accent)}
+  textarea{resize:vertical}
+  #style{height:64px} #lyrics{height:190px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .row.three{grid-template-columns:1fr 1fr 1fr}
+  .field{margin-top:10px}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px}
+  .hint b{color:var(--accent2);font-weight:600}
+  .style-zh{margin-top:5px;padding:5px 9px;background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:4px;font-size:11.5px;line-height:1.6;color:var(--accent2);min-height:26px;word-break:break-word}
+  .style-zh .k{color:var(--muted);font-size:10px;letter-spacing:.5px;margin-right:6px}
+  .style-zh .en{color:var(--muted)}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+  .grp{font-size:10px;color:var(--accent2);border:1px solid var(--line);border-radius:10px;padding:2px 7px;letter-spacing:1px}
+  button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:5px 10px;font-size:11px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .btn-main{width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#08110e;border:0;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-main:hover{background:#63dcc2;color:#08110e}
+  .btn-main:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .grid .field{margin-top:0}
+  .val{float:right;color:var(--accent2);font:11px ui-monospace,monospace}
+  input[type=range]{padding:0;height:18px;accent-color:var(--accent)}
+  details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  summary{cursor:pointer;font-size:11px;color:var(--muted)}
+  .log{height:200px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px;font:11px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--muted)}
+  .log .hi{color:var(--accent)} .log .er{color:var(--danger)} .log .wn{color:var(--warn)} .log .sse{color:var(--sse)}
+  audio{width:100%;margin-top:8px}
+  .jobinfo{font:11px ui-monospace,monospace;color:var(--muted);margin-top:8px}
+  .jobinfo b{color:var(--accent2)}
+  .switch{display:flex;gap:12px;align-items:center;font-size:11px;color:var(--muted);margin-top:8px}
+  .switch input{width:auto}
+  .toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  pre.json{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px;max-height:220px;overflow:auto;font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);white-space:pre-wrap;word-break:break-all}
+  .hist{max-height:180px;overflow:auto}
+  .hist .item{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font:11px ui-monospace,monospace;color:var(--muted)}
+  .hist .item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .batch-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .batch-head label{margin:0}
+  .batch-head input[type=number]{width:74px}
+  .vartable{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:8px}
+  .var{display:grid;grid-template-columns:80px 76px 1fr;gap:5px;align-items:center;font:11px ui-monospace,Consolas,monospace;color:var(--muted)}
+  .var .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .var select,.var input{padding:3px 5px;font-size:11px}
+  .var input:disabled{opacity:.4}
+  .batch-item{border:1px solid var(--line);border-radius:5px;padding:8px;margin-top:8px;background:var(--bg)}
+  .batch-item .t{font:11px ui-monospace,Consolas,monospace;color:var(--accent2);word-break:break-all}
+  .batch-item .m{font:10px ui-monospace,Consolas,monospace;color:var(--muted);margin-top:3px;word-break:break-all}
+  .batch-item audio{height:30px;margin-top:5px}
+  .batchbox{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+  .batchbox h3{font-size:12px;color:var(--accent2);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+  @media(max-width:980px){main{grid-template-columns:1fr}.vartable{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>PswebYue Lab</h1>
+  <span class="badge">E:\PswebYue</span>
+  <div class="status"><span class="dot" id="dot"></span><span id="engineStatus">连接中…</span></div>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2>创作输入</h2>
+      <div class="body">
+        <label>预设（点击加载，可再改参数做 A/B）</label>
+        <div class="presets" id="presets"></div>
+        <label for="style">Style — 逗号分隔标签，单行；语言/人声 → 情绪 → 速度 → 乐器 → 质感</label>
+        <textarea id="style" spellcheck="false"></textarea>
+        <div class="style-zh" id="styleZh"><span class="k">中文释义</span><span class="en">在上方写英文标签，或点击预设自动翻译</span></div>
+        <div class="hint">五要素示例：<b>Mandarin Chinese folk ballad, female vocal, longing, 76 BPM, acoustic guitar, soft erhu, intimate recording</b></div>
+        <label for="lyrics" style="margin-top:10px">Lyrics — 只用英文段落标签 [Verse] [Chorus] [Outro]，段落间空行</label>
+        <textarea id="lyrics" spellcheck="false"></textarea>
+        <details><summary>ABC 乐谱（高级：留空 = 让模型按 style 自己规划旋律）</summary>
+          <textarea id="abc" style="height:90px;margin-top:6px" spellcheck="false" placeholder="留空。填入会锁定旋律/调式/速度，style 对旋律失效"></textarea>
+        </details>
+        <button class="btn-main" id="runBtn">生成歌曲</button>
+        <div class="jobinfo" id="jobInfo"></div>
+        <div class="hint" id="err" style="color:var(--danger)"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>实时日志 <span class="sp" id="logState">引擎 SSE 未连接</span></h2>
+      <div class="body">
+        <div class="log" id="log"></div>
+        <div class="toolbar">
+          <button id="logToggle">连接引擎日志</button>
+          <button id="logClear">清空</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>请求 JSON / A/B 记录 <span class="sp">一次只改一个变量，seed 固定</span></h2>
+      <div class="body">
+        <pre class="json" id="reqPreview">—</pre>
+        <div class="toolbar">
+          <button id="copyReq">复制请求 JSON</button>
+          <button id="saveReq">保存请求到文件</button>
+        </div>
+        <div class="hist" id="history"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>生成参数</h2>
+      <div class="body">
+        <div class="grid">
+          <div class="field"><label>CoT 规划模式 <span class="val" id="cotVal">full</span></label>
+            <select id="cot"><option value="full">full — 旋律+和弦（推荐）</option><option value="melody">melody — 仅旋律</option><option value="off">off — 无谱</option></select></div>
+          <div class="field"><label>输出格式 <span class="val" id="fmtVal">mp3</span></label>
+            <select id="output_format"><option value="mp3">mp3 — 128kbps</option><option value="wav32">wav32 — 32bit float 无损</option><option value="wav16">wav16 — 16bit PCM</option></select></div>
+        </div>
+        <div class="field"><label>CFG 文本引导 <span class="val" id="cfgVal">1.60</span></label>
+          <input type="range" id="cfg_scale" min="0" max="3" step="0.05" value="1.6">
+          <div class="hint">越高越贴 style/lyrics。1.2–1.5 温和，1.5–1.8 贴词，默认 1.0 偏自由。<b>只作用于演唱阶段，写谱阶段恒为 1.00</b>。</div></div>
+        <div class="field"><label>Companion LoRA 权重 <span class="val" id="compVal">0.60</span></label>
+          <input type="range" id="companion_scale" min="0" max="2" step="0.05" value="0.6">
+          <div class="hint">演唱增强 LoRA。0 = 关闭；0.4–0.8 人声更稳。</div></div>
+        <div class="row three">
+          <div class="field"><label>时长(秒)</label><input type="number" id="duration" value="150" min="10" max="600"></div>
+          <div class="field"><label>seed</label><input type="number" id="seed" value="3740363146"></div>
+          <div class="field"><label>lm_seed</label><input type="number" id="lm_seed" value="-1"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>语义温度</label><input type="number" id="semantic_temp" value="0.9" step="0.05" min="0" max="5"></div>
+          <div class="field"><label>重复惩罚</label><input type="number" id="semantic_rep" value="1.25" step="0.05" min="0"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>top_p</label><input type="number" id="semantic_top_p" value="0.9" step="0.05" min="0" max="1"></div>
+          <div class="field"><label>top_k</label><input type="number" id="semantic_top_k" value="50" min="1"></div>
+        </div>
+        <div class="row three">
+          <div class="field"><label>steps</label><input type="number" id="steps" value="32" min="1"></div>
+          <div class="field"><label>plan_retries</label><input type="number" id="plan_retries" value="2" min="0"></div>
+          <div class="field"><label>peak_clip</label><input type="number" id="peak_clip" value="10"></div>
+        </div>
+        <div class="switch"><label><input type="checkbox" id="instrumental"> 纯音乐（启用 yue2-instrumental adapter）</label></div>
+        <details><summary>高级参数（ABC 采样 / 导出）</summary>
+          <div class="row">
+            <div class="field"><label>abc temperature</label><input type="number" id="abc_temp" value="0.7" step="0.05"></div>
+            <div class="field"><label>abc max_tokens</label><input type="number" id="abc_max" value="4096"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>semantic max_tokens</label><input type="number" id="sem_max" value="9000"></div>
+            <div class="field"><label>导出语义 token</label><select id="export_semantic"><option value="false">否</option><option value="true">是</option></select></div>
+          </div>
+        </details>
+
+        <div class="batchbox">
+          <h3>批量实验 · 变与不变 <span class="sp" id="batchState">就绪</span></h3>
+          <div class="batch-head">
+            <label for="pickN">随机选择数</label>
+            <input type="number" id="pickN" value="3" min="1" max="10">
+            <span class="hint" style="margin:0">一次串行生成 N 个候选；<b>Style 与 Lyrics 恒定不变</b></span>
+          </div>
+          <div class="hint">下表 9 项的基准值<b>全部取自本面板上方</b>，这里只选「不变 / 随机 / 步进」与幅度，<b>不重复设置数值</b>：不变=面板当前值；随机=当前值 ± 幅度；步进=当前值 + i × 幅度（i 从 0 起）。seed 忽略幅度（取新随机种子）。其余参数（cot / 输出格式 / ABC / adapter / lm_seed / plan_retries / peak_clip）一律不变。</div>
+          <div class="vartable" id="varTable"></div>
+          <div class="toolbar">
+            <button class="btn-main" id="batchBtn" style="width:auto;margin-top:8px;padding:8px 16px">批量生成 N 首</button>
+            <button id="batchStop" style="margin-top:8px">停止</button>
+          </div>
+          <div id="batchList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>结果</h2>
+      <div class="body">
+        <audio id="player" controls></audio>
+        <div class="jobinfo" id="resultInfo">尚未生成。</div>
+        <div class="toolbar">
+          <button id="downloadBtn" disabled>下载音频</button>
+          <button id="reloadBtn" disabled>取回当前 Job 结果</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let props=null, jobId=null, pollTimer=null, es=null, lastResultUrl=null;
+
+function log(msg, cls=''){
+  const el=$('log');
+  const line=document.createElement('div');
+  if(cls) line.className=cls;
+  line.textContent=msg;
+  el.appendChild(line);
+  while(el.childNodes.length>400) el.removeChild(el.firstChild);
+  el.scrollTop=el.scrollHeight;
+}
+async function api(path, opts){
+  const r=await fetch('/api'+path, opts);
+  const txt=await r.text();
+  let data; try{ data=JSON.parse(txt); }catch(e){ data=txt; }
+  if(!r.ok) throw new Error(typeof data==='string'? data : (data.error || JSON.stringify(data)));
+  return data;
+}
+function fmtNow(){ const d=new Date(); return d.toTimeString().slice(0,8); }
+
+/* ---- Style 中文释义：本地词典 + 最长匹配，不联网、不调模型 ---- */
+const ZH={
+  // 曲风 / 语言 / 编制
+  'mandarin chinese wuxia folk ballad':'普通话古风武侠民谣','mandarin chinese folk ballad':'普通话中国民谣抒情歌',
+  'mandarin chinese':'普通话中文','cantonese cantopop ballad':'粤语流行抒情慢歌','cantonese cantopop':'粤语流行曲',
+  'cantonese opera':'粤剧','cantonese':'粤语','cantopop':'粤语流行曲','wuxia':'武侠','chinese':'中国',
+  'instrumental cinematic film score':'影视配乐（纯器乐）','instrumental symphonic orchestral':'交响管弦（纯器乐）',
+  'instrumental chinese folk':'中国民乐（纯器乐）','instrumental solo piano':'钢琴独奏（纯器乐）',
+  'instrumental jazz combo':'爵士小乐队（纯器乐）','instrumental light music':'轻音乐（纯器乐）',
+  'instrumental electronic':'电子音乐（纯器乐）','instrumental':'纯器乐','no vocals':'无人声','no singing':'无演唱',
+  'vocal cover':'人声翻唱','jazz vocal cover':'爵士人声翻唱','cover':'翻唱',
+  'cantonese lyrics':'粤语填词','lyrics':'歌词',
+  'symphonic orchestral':'交响管弦','symphonic':'交响','orchestral':'管弦','cinematic film score':'电影配乐',
+  'film score':'电影配乐','scoring stage':'配乐录音棚','light music':'轻音乐','easy-listening':'轻松怡情音乐',
+  'city pop':'城市流行','hong kong city pop':'港式城市流行','1980s hong kong city pop':'1980年代港式城市流行',
+  '1990s hong kong pop ballad production':'1990年代港式流行抒情编曲','folk ballad':'民谣抒情歌',
+  'ballad':'抒情慢歌','jazz combo':'爵士小乐队','jazz':'爵士','electronic':'电子','cinematic':'电影感',
+  'folk':'民谣','pop':'流行','score':'配乐','scoring':'配乐','solo':'独奏','combo':'小乐队',
+  'ensemble':'合奏','concert hall':'音乐厅','live band':'现场乐队','band':'乐队','club':'俱乐部',
+  'studio':'录音室','stage':'录音棚','1980s':'1980年代','1990s':'1990年代','hong kong':'香港',
+  'late-night':'深夜','production':'编曲制作','arrangement':'编曲',
+  // 人声
+  'mature female vocal':'成熟女声','gentle female vocal':'温柔女声','bright male vocal':'明亮男声',
+  'male baritone vocal':'男中音','female vocal':'女声','male vocal':'男声','clear cantonese diction':'粤语咬字清晰',
+  'clear diction':'咬字清晰','cantonese diction':'粤语咬字','diction':'咬字','baritone':'男中音',
+  'smoky female contralto':'烟熏感女中低音','smoky':'烟熏感','contralto':'女中低音',
+  'swing phrasing':'摇摆乐句','phrasing':'乐句处理',
+  'vocal':'人声','vocals':'人声','singing':'演唱',
+  // 情绪 / 织体
+  'wistful and tender':'怅惘而柔情','longing and tender':'思念而柔情','carefree and lively':'洒脱轻快',
+  'cheerful and breezy':'明快轻盈','slow and solemn':'缓慢庄重','epic and solemn yet tender':'大气庄重又带柔情',
+  'heroic and expansive':'英雄气概、开阔恢弘','tense then tender':'先紧后柔','sweeping cinematic dynamics':'电影感十足的恢弘起伏',
+  'gradual build':'渐进铺垫','swing feel':'摇摆律动','steady four-on-the-floor groove':'稳定的四拍到底律动',
+  'four-on-the-floor':'四拍到底','flowing pentatonic melody':'流畅的五声音阶旋律','lyrical singing melody':'如歌的抒情旋律',
+  'sparse fingerpicked arrangement':'疏朗的指弹编曲','sparse arrangement':'简约编曲',
+  'delicate rubato':'细腻的弹性速度','arpeggiated pluck':'琶音拨弦音色',
+  'wistful':'怅惘','tender':'柔情','longing':'思念','carefree':'洒脱','lively':'轻快','cheerful':'明快',
+  'breezy':'轻盈','solemn':'庄重','storytelling':'叙事感','epic':'大气史诗','heroic':'英雄气概',
+  'expansive':'开阔','sweeping':'恢弘铺展','tense':'紧张','relaxed':'松弛','energetic':'有活力',
+  'gentle':'温柔','delicate':'细腻','restrained':'克制','subtle':'轻微','sparse':'疏朗','spacious':'空间开阔',
+  'open':'开阔','wide':'宽阔','reverberant':'带混响','clean':'干净','crisp':'清脆','driving':'驱动感',
+  'steady':'稳定','flowing':'流畅','lyrical':'如歌','muted':'弱音','bright':'明亮','warm':'温暖',
+  'soft':'柔和','intimate':'细腻贴近','grand':'大编制','full':'完整','low':'低音','light':'轻盈',
+  'dynamics':'力度起伏','groove':'律动','rubato':'弹性速度','arpeggiated':'琶音','pluck':'拨弦',
+  'pentatonic':'五声音阶','melody':'旋律','fingerpicked':'指弹','build':'铺垫','feel':'律动感',
+  // 乐器
+  'acoustic guitar':'木吉他','electric guitar':'电吉他','acoustic piano':'原声钢琴','grand piano':'三角钢琴',
+  'soft piano':'柔和钢琴','warm electric piano':'温暖电钢琴','electric piano':'电钢琴','piano':'钢琴',
+  'soft erhu':'柔和二胡','erhu':'二胡','guzheng':'古筝','pipa':'琵琶','dizi flute':'竹笛',
+  'bamboo flute':'竹笛','flute':'笛','soft strings':'柔和弦乐','light strings':'轻弦乐',
+  'strings pad':'弦乐铺底','string ensemble':'弦乐合奏','full string section':'完整弦乐组',
+  'string section':'弦乐组','strings':'弦乐','brass':'铜管','low brass':'低音铜管','timpani':'定音鼓',
+  'woodwinds':'木管','restrained percussion':'克制打击乐','subtle percussion':'轻微打击乐',
+  'percussion':'打击乐','crisp drum machine':'清脆鼓机','drum machine':'鼓机','brushed drums':'刷镲鼓',
+  'crisp drums':'清脆鼓点','drums':'鼓','walking double bass':'行走低音提琴','double bass':'低音提琴',
+  'upright bass':'低音提琴','upright':'立式','rhodes piano':'罗兹电钢琴','rhodes':'罗兹电钢琴',
+  'warm strings':'温暖弦乐','warm rhodes piano':'温暖罗兹电钢琴',
+  'analog synth bass':'模拟合成器贝斯','warm electric bass':'温暖电贝斯','electric bass':'电贝斯',
+  'driving bass':'驱动贝斯','synth bass':'合成器贝斯','bass':'贝斯','bright synth pad':'明亮合成器铺底',
+  'synth pad':'合成器铺底','warm pad':'温暖铺底','pad':'铺底音色','synth':'合成器',
+  'gentle marimba':'轻柔马林巴','marimba':'马林巴','muted trumpet':'弱音小号','trumpet':'小号',
+  'soft pedal':'柔音踏板','pedal':'踏板','strings section':'弦乐组',
+  // 录音 / 混音质感
+  'warm intimate recording':'温暖细腻的近距离录音','intimate concert hall recording':'音乐厅细腻录音',
+  'large concert hall recording':'大型音乐厅录音','relaxed late-night club recording':'深夜俱乐部松弛现场录音',
+  'energetic live band recording':'活力乐队现场录音','warm clean studio recording':'温暖干净的录音室录音',
+  'open spacious recording':'开阔有空间感的录音','wide stereo clean mix':'宽阔立体的干净混音',
+  'wide reverberant scoring stage':'宽阔带混响的配乐棚','intimate recording':'细腻近距离录音',
+  'cinematic recording':'电影感录音','spacious recording':'有空间感的录音','clean mix':'干净混音',
+  'clean studio':'干净录音室','stereo':'立体声','mix':'混音','recording':'录音质感','hall':'厅堂',
+  'section':'声部','music':'音乐','instrumental folk':'民乐纯器乐',
+  // 单词兜底（自定义输入时也能译出大意）
+  'female':'女声','male':'男声','clear':'清晰','acoustic':'原声','electric':'电','guitar':'吉他',
+  'city':'城市','live':'现场','film':'电影','string':'弦乐','gradual':'渐进','analog':'模拟',
+  'drum':'鼓','machine':'机器','mandarin':'普通话','slow':'缓慢','bamboo':'竹制',
+  'mature':'成熟','dizi':'竹笛','walking':'行走','double':'低音','brushed':'刷镲',
+  'swing':'摇摆','large':'大型','concert':'音乐厅','hong':'香港','kong':'','bpm':'拍/分'
+};
+const CONN={and:'、',yet:'却',then:'转',with:'',of:'',the:'',a:'',an:'',in:'',on:'',no:'无'};
+function translateStyle(s){
+  const parts=s.split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+  if(!parts.length) return '';
+  return parts.map(p=>{
+    const b=p.match(/^(\d+)\s*bpm$/i); if(b) return b[1]+' 拍/分';
+    const w=p.toLowerCase().split(/\s+/); let out=''; let i=0;
+    while(i<w.length){
+      let hit=null;
+      for(let n=Math.min(6,w.length-i);n>=1;n--){
+        const k=w.slice(i,i+n).join(' ');
+        if(ZH[k]){ hit={v:ZH[k],n}; break; }
+      }
+      if(hit){ out+=hit.v; i+=hit.n; }
+      else { out+=' '+(CONN[w[i]]!==undefined?CONN[w[i]]:w[i])+' '; i++; }
+    }
+    return out.replace(/\s+/g,' ').trim();
+  }).join(' · ');
+}
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderStyleZh(){
+  const t=translateStyle($('style').value);
+  $('styleZh').innerHTML='<span class="k">中文释义</span>'+(t?esc(t):'<span class="en">在上方写英文标签，或点击预设自动翻译</span>');
+}
+
+let engineUp=true;
+async function heartbeat(){
+  let up=true, msg='';
+  try{ await api('/health'); }
+  catch(e){ up=false; msg=e.message; }
+  if(up===engineUp) return;
+  engineUp=up;
+  if(up){
+    $('engineStatus').textContent='引擎在线 · '+(props?props.version:'')+' · '+(props?props.sample_rate+'Hz':'');
+    $('dot').classList.add('on');
+    log('引擎已恢复连接','hi');
+  }else{
+    $('engineStatus').textContent='引擎离线 · 请重新运行 start.bat';
+    $('dot').classList.remove('on');
+    log('引擎掉线：'+msg+' —— 重跑 start.bat 后再提交','er');
+  }
+}
+async function init(){
+  try{
+    props=await api('/props');
+    $('engineStatus').textContent='引擎在线 · '+props.version+' · '+props.sample_rate+'Hz';
+    $('dot').classList.add('on');
+    log('引擎已连接：'+props.version+' · 上下文 '+props.context+' tokens', 'hi');
+    log('adapters: '+(props.adapters||[]).map(a=>a.name+(a.ok?'(ok)':'(bad)')).join(', '));
+    log('默认 cfg='+props.defaults.cfg_scale+' companion='+props.defaults.companion_scale+' fmt='+props.defaults.output_format, 'wn');
+  }catch(e){
+    engineUp=false;
+    $('engineStatus').textContent='引擎离线 · 请重新运行 start.bat';
+    log('连接失败：'+e.message,'er');
+  }
+  await loadPresets();
+  bindSliders();
+  renderHistory();
+  setInterval(heartbeat, 15000);
+}
+
+async function loadPresets(){
+  const wrap=$('presets'); wrap.innerHTML='';
+  let list;
+  try{ list=await api('/presets'); }
+  catch(e){ wrap.textContent='预设清单读取失败：'+e.message; log('预设清单失败：'+e.message,'er'); return; }
+  if(!list.length){ wrap.textContent='presets/ 下没有 JSON'; return; }
+  let lastGroup=null;
+  for(const p of list){
+    if(p.group && p.group!==lastGroup){
+      const g=document.createElement('span'); g.className='grp'; g.textContent=p.group;
+      wrap.appendChild(g); lastGroup=p.group;
+    }
+    const b=document.createElement('button');
+    b.textContent=p.label||p.name;
+    b.title=p.note||p.style;
+    b.onclick=()=>loadPreset(p);
+    wrap.appendChild(b);
+  }
+  log('预设清单：'+list.length+' 个','hi');
+}
+async function loadPreset(p){
+  try{
+    const d=await (await fetch(p.file)).json();
+    $('style').value=d.style||'';
+    $('lyrics').value=d.lyrics||'';
+    $('abc').value=d.abc||'';
+    $('cot').value=d.cot||'full';
+    const fmts=[...$('output_format').options].map(o=>o.value);
+    $('output_format').value=fmts.includes(d.output_format)?d.output_format:'mp3';
+    $('cfg_scale').value=d.cfg_scale==null?1.6:d.cfg_scale;
+    $('companion_scale').value=d.companion_scale==null?0.6:d.companion_scale;
+    $('duration').value=d.duration||150;
+    $('seed').value=d.seed==null?-1:d.seed;
+    $('lm_seed').value=d.lm_seed==null?-1:d.lm_seed;
+    $('steps').value=d.steps==null?32:d.steps;
+    $('instrumental').checked=!!(d.adapters&&d.adapters.length);
+    const s=d.semantic_sampling||{};
+    const t=(k,def)=> (s[k]!=null? s[k] : (d['semantic_'+k]!=null? d['semantic_'+k] : def));
+    $('semantic_temp').value=t('temperature',0.9);
+    $('semantic_rep').value=t('repetition_penalty',1.25);
+    $('semantic_top_p').value=t('top_p',0.9);
+    $('semantic_top_k').value=t('top_k',50);
+    if(s.max_tokens!=null) $('sem_max').value=s.max_tokens;
+    if(d.abc_sampling){
+      if(d.abc_sampling.temperature!=null) $('abc_temp').value=d.abc_sampling.temperature;
+      if(d.abc_sampling.max_tokens!=null) $('abc_max').value=d.abc_sampling.max_tokens;
+    }
+    bindSliders();
+    log('已加载预设：'+(p.label||p.name),'hi');
+  }catch(e){ log('预设加载失败：'+e.message,'er'); }
+}
+
+function bindSliders(){
+  $('cotVal').textContent=$('cot').value;
+  $('cfgVal').textContent=Number($('cfg_scale').value).toFixed(2);
+  $('compVal').textContent=Number($('companion_scale').value).toFixed(2);
+  $('fmtVal').textContent=$('output_format').value;
+  renderStyleZh();
+  refreshPreview();
+}
+['cot','cfg_scale','companion_scale','output_format','style','lyrics','abc','duration','seed',
+ 'lm_seed','semantic_temp','semantic_rep','semantic_top_p','semantic_top_k','steps',
+ 'plan_retries','peak_clip','instrumental','abc_temp','abc_max','sem_max','export_semantic']
+  .forEach(id=>$(id).addEventListener('input',bindSliders));
+
+function buildRequest(){
+  const req={
+    style:$('style').value,
+    lyrics:$('lyrics').value,
+    abc:$('abc').value,
+    cot:$('cot').value,
+    duration:Number($('duration').value),
+    seed:Number($('seed').value),
+    lm_seed:Number($('lm_seed').value),
+    cfg_scale:Number($('cfg_scale').value),
+    companion_scale:Number($('companion_scale').value),
+    output_format:$('output_format').value,
+    steps:Number($('steps').value),
+    plan_retries:Number($('plan_retries').value),
+    peak_clip:Number($('peak_clip').value),
+    semantic_sampling:{
+      temperature:Number($('semantic_temp').value),
+      repetition_penalty:Number($('semantic_rep').value),
+      top_p:Number($('semantic_top_p').value),
+      top_k:Number($('semantic_top_k').value),
+      min_tokens:200,
+      max_tokens:Number($('sem_max').value)
+    },
+    abc_sampling:{temperature:Number($('abc_temp').value), max_tokens:Number($('abc_max').value)},
+    export_semantic:$('export_semantic').value==='true'
+  };
+  if($('instrumental').checked){
+    req.adapters=[{name:'yue2-instrumental', scale:1.0, ar_scale:1.0, nar_scale:0.0}];
+  }
+  return req;
+}
+function refreshPreview(){
+  try{ $('reqPreview').textContent=JSON.stringify(buildRequest(),null,2); }catch(e){}
+}
+function applyRequest(req){
+  if(!req) return;
+  $('style').value=req.style||''; $('lyrics').value=req.lyrics||''; $('abc').value=req.abc||'';
+  $('cot').value=req.cot||'full';
+  const fmts=[...$('output_format').options].map(o=>o.value);
+  $('output_format').value=fmts.includes(req.output_format)?req.output_format:'mp3';
+  $('cfg_scale').value=req.cfg_scale==null?1.6:req.cfg_scale;
+  $('companion_scale').value=req.companion_scale==null?0.6:req.companion_scale;
+  $('duration').value=req.duration||150;
+  $('seed').value=req.seed==null?-1:req.seed;
+  $('lm_seed').value=req.lm_seed==null?-1:req.lm_seed;
+  $('steps').value=req.steps==null?32:req.steps;
+  $('instrumental').checked=!!(req.adapters&&req.adapters.length);
+  const s=req.semantic_sampling||{};
+  $('semantic_temp').value=s.temperature==null?0.9:s.temperature;
+  $('semantic_rep').value=s.repetition_penalty==null?1.25:s.repetition_penalty;
+  $('semantic_top_p').value=s.top_p==null?0.9:s.top_p;
+  $('semantic_top_k').value=s.top_k==null?50:s.top_k;
+  if(s.max_tokens!=null) $('sem_max').value=s.max_tokens;
+  bindSliders();
+}
+$('copyReq').onclick=()=>navigator.clipboard.writeText($('reqPreview').textContent).then(()=>log('请求 JSON 已复制','hi'));
+$('saveReq').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('reqPreview').textContent],{type:'application/json'}));
+  a.download='request-'+Date.now()+'.json'; a.click();
+};
+
+const HKEY='pswebYue.history';
+function getHist(){ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } }
+function saveHist(req,jid,plan){
+  const h=getHist();
+  h.unshift({t:fmtNow(), jobId:jid, style:(req.style||'').slice(0,48),
+             cfg:req.cfg_scale, comp:req.companion_scale, cot:req.cot,
+             dur:req.duration, seed:req.seed, abc:!!req.abc, plan:plan||'', req});
+  localStorage.setItem(HKEY,JSON.stringify(h.slice(0,20)));
+  renderHistory();
+}
+function renderHistory(){
+  const wrap=$('history'); const h=getHist(); wrap.innerHTML='';
+  if(!h.length){ wrap.innerHTML='<div class="hint">暂无记录。提交一次生成后，这里会保存请求参数与规划谱面，便于 A/B 对照。</div>'; return; }
+  for(const it of h){
+    const d=document.createElement('div'); d.className='item';
+    const s=document.createElement('span');
+    s.textContent='['+it.t+'] cfg='+it.cfg+' comp='+it.comp+' '+it.cot+' '+it.dur+'s seed='+it.seed+' · '+(it.plan||it.style);
+    s.title=JSON.stringify(it.req,null,1);
+    const b1=document.createElement('button'); b1.textContent='载入参数';
+    b1.onclick=()=>{ applyRequest(it.req); log('已载入历史参数 ['+it.t+']','hi'); };
+    const b2=document.createElement('button'); b2.textContent='取回结果';
+    b2.onclick=()=>{ jobId=it.jobId; log('切换到历史 Job '+it.jobId,'hi'); loadResult(); };
+    d.appendChild(s); d.appendChild(b1); d.appendChild(b2); wrap.appendChild(d);
+  }
+}
+
+async function startJob(){
+  const req=buildRequest();
+  log('提交任务… cot='+req.cot+' cfg='+req.cfg_scale+' companion='+req.companion_scale+' dur='+req.duration+' abc='+(req.abc?'有(会锁谱)':'空'),'hi');
+  if(!req.style.trim()) log('提示：style 为空，模型将自由发挥','wn');
+  $('runBtn').disabled=true; $('err').textContent='';
+  try{
+    const r=await api('/synth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req)});
+    jobId=r.id;
+    $('jobInfo').innerHTML='Job <b>'+jobId+'</b> · 运行中';
+    log('任务已创建：'+jobId,'hi');
+    saveHist(req,jobId,'');
+    poll();
+  }catch(e){
+    $('err').textContent='提交失败：'+e.message;
+    log('提交失败：'+e.message,'er');
+    $('runBtn').disabled=false;
+  }
+}
+async function poll(){
+  if(!jobId) return;
+  try{
+    const s=await api('/job?id='+encodeURIComponent(jobId));
+    $('jobInfo').innerHTML='Job <b>'+jobId+'</b> · '+s.status+' · tracks_ready='+s.tracks_ready;
+    if(s.status==='done'){
+      log('任务完成，正在取回结果…','hi');
+      $('runBtn').disabled=false;
+      await loadResult();
+      return;
+    }
+    if(s.status==='failed'||s.status==='error'){
+      log('任务失败：'+JSON.stringify(s),'er');
+      $('runBtn').disabled=false;
+      return;
+    }
+  }catch(e){ log('轮询错误：'+e.message,'er'); }
+  pollTimer=setTimeout(poll,2000);
+}
+
+function findSub(arr,sub){
+  for(let i=0;i<=arr.length-sub.length;i++){
+    let ok=true; for(let j=0;j<sub.length;j++){ if(arr[i+j]!==sub[j]){ok=false;break;} }
+    if(ok) return i;
+  }
+  return -1;
+}
+function parseMultipart(bytes,boundary){
+  const marker=new TextEncoder().encode('--'+boundary);
+  const cuts=[];
+  for(let i=0;i<bytes.length-marker.length;i++){
+    let ok=true;
+    for(let j=0;j<marker.length;j++){ if(bytes[i+j]!==marker[j]){ok=false;break;} }
+    if(ok) cuts.push(i);
+  }
+  const parts=[];
+  for(let k=0;k<cuts.length;k++){
+    let s=cuts[k]+marker.length;
+    if(bytes[s]===13&&bytes[s+1]===10) s+=2;
+    let e=(k+1<cuts.length)?cuts[k+1]:bytes.length;
+    if(e>=2&&bytes[e-2]===13&&bytes[e-1]===10) e-=2;
+    const chunk=bytes.slice(s,e);
+    const he=findSub(chunk,new TextEncoder().encode('\r\n\r\n'));
+    if(he<0) continue;
+    parts.push({header:new TextDecoder().decode(chunk.slice(0,he)), body:chunk.slice(he+4)});
+  }
+  let audioPart=null,jsonPart=null;
+  for(const p of parts){
+    if(p.header.includes('application/json')) jsonPart=p;
+    if(p.header.includes('audio/')) audioPart=p;
+  }
+  return {jsonPart,audioPart};
+}
+async function fetchResult(jid){
+  const r=await fetch('/api/job?id='+encodeURIComponent(jid)+'&result=0');
+  if(!r.ok) throw new Error('取结果失败：HTTP '+r.status);
+  const ct=r.headers.get('Content-Type')||'';
+  const boundary=(ct.match(/boundary=([^;]+)/)||[])[1]||'yue2-batch-boundary';
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  const {jsonPart,audioPart}=parseMultipart(bytes,boundary);
+  let meta=null,plan='';
+  if(jsonPart){
+    try{
+      meta=JSON.parse(new TextDecoder().decode(jsonPart.body));
+      const abc=meta.abc||'';
+      const m=abc.match(/^M:(\S+).*?^Q:(\S+).*?^K:(\S+)/ms);
+      plan=m?('拍号 '+m[1]+' · '+m[2].replace('1/4=','')+' BPM · 调号 '+m[3]):'未解析';
+    }catch(e){ log('谱面 JSON 解析失败：'+e.message,'er'); }
+  }
+  let url=null,ext='bin',act='',size=0,body=null;
+  if(audioPart){
+    act=(audioPart.header.match(/Content-Type:\s*(\S+)/i)||[])[1]||'audio/mpeg';
+    ext=act.includes('wav')?'wav':(act.includes('mp3')||act.includes('mpeg'))?'mp3':'bin';
+    body=audioPart.body; size=body.length;
+    url=URL.createObjectURL(new Blob([body],{type:act}));
+  }
+  return {meta,plan,url,ext,act,size,body};
+}
+async function loadResult(){
+  if(!jobId){ log('没有可取回的 Job','wn'); return; }
+  try{
+    const res=await fetchResult(jobId);
+    if(res.plan){
+      $('resultInfo').innerHTML='规划谱面：<b>'+res.plan+'</b><br>seed='+(res.meta?res.meta.seed:'?')+' · lm_seed='+(res.meta?res.meta.lm_seed:'?');
+      log('模型实际规划：'+res.plan,'hi');
+      const h=getHist();
+      if(h.length&&h[0].jobId===jobId){ h[0].plan=res.plan; localStorage.setItem(HKEY,JSON.stringify(h)); renderHistory(); }
+    }
+    if(res.url){
+      if(lastResultUrl) URL.revokeObjectURL(lastResultUrl);
+      lastResultUrl=res.url;
+      $('player').src=lastResultUrl;
+      $('downloadBtn').disabled=false;
+      const jid=jobId, ext=res.ext;
+      $('downloadBtn').onclick=()=>{ const a=document.createElement('a'); a.href=lastResultUrl; a.download='yue2-'+jid+'.'+ext; a.click(); };
+      log('音频已载入：'+res.act+' · '+(res.size/1024/1024).toFixed(1)+' MB','hi');
+    }else log('响应中未找到音频块','er');
+    $('reloadBtn').disabled=false;
+  }catch(e){ log('取回结果失败：'+e.message,'er'); }
+}
+
+$('logToggle').onclick=()=>{
+  if(es){ es.close(); es=null; $('logToggle').textContent='连接引擎日志'; $('logState').textContent='引擎 SSE 未连接'; log('已断开引擎日志','wn'); return; }
+  es=new EventSource('/api/logs');
+  es.onopen=()=>{ $('logToggle').textContent='断开引擎日志'; $('logState').textContent='引擎 SSE 已连接'; log('引擎日志流已连接（先回放历史日志）','hi'); };
+  es.onmessage=e=>log(e.data,'sse');
+  es.onerror=()=>{ $('logState').textContent='引擎 SSE 重连中…'; };
+};
+$('logClear').onclick=()=>{ $('log').innerHTML=''; };
+$('runBtn').onclick=startJob;
+$('reloadBtn').onclick=loadResult;
+
+/* ---- 随机选择数：保持 style / lyrics，其余参数「不变 / 随机 / 步进」 ---- */
+const VARS=[
+ {key:'seed',            fid:'seed',            name:'seed',      amp:1,    min:-1,max:4294967295,int:true,isSeed:true,def:'random',
+  get:r=>r.seed, set:(r,v)=>r.seed=v},
+ {key:'cfg_scale',       fid:'cfg_scale',       name:'CFG',       amp:0.10, min:0,  max:3,    def:'fixed',
+  get:r=>r.cfg_scale, set:(r,v)=>r.cfg_scale=v},
+ {key:'companion_scale', fid:'companion_scale', name:'companion', amp:0.10, min:0,  max:2,    def:'fixed',
+  get:r=>r.companion_scale, set:(r,v)=>r.companion_scale=v},
+ {key:'duration',        fid:'duration',        name:'时长',       amp:10,   min:10, max:600,  int:true,def:'fixed',
+  get:r=>r.duration, set:(r,v)=>r.duration=v},
+ {key:'semantic_temp',   fid:'semantic_temp',   name:'语义温度',   amp:0.05, min:0,  max:5,    def:'fixed',
+  get:r=>r.semantic_sampling.temperature, set:(r,v)=>r.semantic_sampling.temperature=v},
+ {key:'semantic_rep',    fid:'semantic_rep',    name:'重复惩罚',   amp:0.05, min:0,  max:5,    def:'fixed',
+  get:r=>r.semantic_sampling.repetition_penalty, set:(r,v)=>r.semantic_sampling.repetition_penalty=v},
+ {key:'semantic_top_p',  fid:'semantic_top_p',  name:'top_p',      amp:0.05, min:0,  max:1,    def:'fixed',
+  get:r=>r.semantic_sampling.top_p, set:(r,v)=>r.semantic_sampling.top_p=v},
+ {key:'semantic_top_k',  fid:'semantic_top_k',  name:'top_k',      amp:10,   min:1,  max:500,  int:true,def:'fixed',
+  get:r=>r.semantic_sampling.top_k, set:(r,v)=>r.semantic_sampling.top_k=v},
+ {key:'steps',           fid:'steps',           name:'steps',      amp:4,    min:1,  max:100,  int:true,def:'fixed',
+  get:r=>r.steps, set:(r,v)=>r.steps=v}
+];
+function renderVarTable(){
+  const wrap=$('varTable'); wrap.innerHTML='';
+  for(const v of VARS){
+    const row=document.createElement('div'); row.className='var';
+    const nm=document.createElement('span'); nm.className='nm'; nm.textContent=v.name; nm.title=v.key;
+    const sel=document.createElement('select'); sel.id='vm_'+v.key;
+    for(const [val,label] of [['fixed','不变'],['random','随机'],['step','步进']]){
+      const o=document.createElement('option'); o.value=val; o.textContent=label; sel.appendChild(o);
+    }
+    sel.value=v.def||'fixed';
+    const amp=document.createElement('input'); amp.id='va_'+v.key; amp.min='0';
+    if(v.isSeed){ amp.type='text'; amp.value='—'; amp.disabled=true; amp.title='seed 随机时取新种子，忽略幅度'; }
+    else { amp.type='number'; amp.value=v.amp; amp.step=v.amp; amp.title='幅度 / 步长'; }
+    row.appendChild(nm); row.appendChild(sel); row.appendChild(amp); wrap.appendChild(row);
+  }
+}
+function buildBatchRequests(n){
+  const base=buildRequest();
+  const out=[];
+  for(let i=0;i<n;i++){
+    const r=JSON.parse(JSON.stringify(base));
+    for(const v of VARS){
+      const mode=$('vm_'+v.key).value;
+      const amp=Number($('va_'+v.key).value)||0;
+      let val=v.get(base);
+      if(mode==='random'||mode==='step'){
+        if(mode==='random') val=v.isSeed?(Math.floor(Math.random()*2000000000)+1):val+(Math.random()*2-1)*amp;
+        else val=val+i*amp;
+        val=Math.max(v.min,Math.min(v.max,val));
+        val=v.int?Math.round(val):Math.round(val*1000)/1000;
+      }
+      v.set(r,val);
+    }
+    const diff=VARS.filter(v=>v.get(r)!==v.get(base)).map(v=>v.name+'='+v.get(r));
+    out.push({i,req:r,diff:diff.length?diff.join(' · '):'全部不变'});
+  }
+  return out;
+}
+async function waitJob(jid){
+  for(;;){
+    const s=await api('/job?id='+encodeURIComponent(jid));
+    if(s.status==='done') return;
+    if(s.status==='failed'||s.status==='error') throw new Error('任务失败 '+JSON.stringify(s));
+    await new Promise(res=>setTimeout(res,2000));
+  }
+}
+function addBatchItem(c,n){
+  const d=document.createElement('div'); d.className='batch-item';
+  const t=document.createElement('div'); t.className='t'; t.textContent='#'+(c.i+1)+'/'+n+' · '+c.diff;
+  const m=document.createElement('div'); m.className='m'; m.textContent='等待提交…';
+  d.appendChild(t); d.appendChild(m); $('batchList').appendChild(d);
+  return {el:d,t,m};
+}
+let batchRunning=false, batchStopFlag=false;
+async function runBatch(){
+  if(batchRunning) return;
+  const n=Math.max(1,Math.min(10,Number($('pickN').value)||1));
+  const list=buildBatchRequests(n);
+  batchRunning=true; batchStopFlag=false;
+  $('batchBtn').disabled=true; $('batchList').innerHTML='';
+  log('批量实验开始：'+n+' 首；style / lyrics 固定不变','hi');
+  let done=0;
+  for(let i=0;i<n;i++){
+    if(batchStopFlag){ log('批量已停止（第 '+(i+1)+' 首前）','wn'); break; }
+    $('batchState').textContent='第 '+(i+1)+'/'+n+' 首';
+    const c=list[i], item=addBatchItem(c,n);
+    try{
+      const r=await api('/synth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c.req)});
+      const jid=r.id;
+      item.m.textContent='Job '+jid+' · 运行中';
+      log('批量 #'+(i+1)+' 提交 '+jid+' | '+c.diff,'hi');
+      saveHist(c.req,jid,'');
+      await waitJob(jid);
+      const res=await fetchResult(jid);
+      item.m.textContent='Job '+jid+' · '+(res.plan||'谱面未解析')+' · '+(res.size/1024/1024).toFixed(1)+' MB';
+      const h=getHist(), hit=h.find(x=>x.jobId===jid);
+      if(hit&&res.plan){ hit.plan=res.plan; localStorage.setItem(HKEY,JSON.stringify(h)); renderHistory(); }
+      if(res.url){
+        const iu=URL.createObjectURL(new Blob([res.body],{type:res.act}));
+        const a=document.createElement('audio'); a.controls=true; a.src=iu; item.el.appendChild(a);
+        const b=document.createElement('button'); b.textContent='下载';
+        b.onclick=()=>{ const x=document.createElement('a'); x.href=iu; x.download='yue2-batch-'+(i+1)+'-'+jid+'.'+res.ext; x.click(); };
+        item.el.appendChild(b);
+        if(lastResultUrl) URL.revokeObjectURL(lastResultUrl);
+        lastResultUrl=res.url; $('player').src=res.url;
+        $('downloadBtn').disabled=false;
+        const jj=jid, ee=res.ext;
+        $('downloadBtn').onclick=()=>{ const x=document.createElement('a'); x.href=lastResultUrl; x.download='yue2-'+jj+'.'+ee; x.click(); };
+      }else log('批量 #'+(i+1)+' 响应中未找到音频块','er');
+      done++;
+    }catch(e){
+      item.m.textContent='失败：'+e.message;
+      log('批量 #'+(i+1)+' 失败：'+e.message,'er');
+    }
+  }
+  batchRunning=false; $('batchBtn').disabled=false;
+  $('batchState').textContent='完成 '+done+'/'+n+' 首';
+  log('批量实验结束：'+done+'/'+n+' 首成功','hi');
+}
+$('batchBtn').onclick=runBatch;
+$('batchStop').onclick=()=>{ batchStopFlag=true; $('batchState').textContent='将在当前任务结束后停止'; log('批量停止请求已发出','wn'); };
+renderVarTable();
+
+init();
+</script>
+</body>
+</html>

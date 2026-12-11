@@ -1,0 +1,36 @@
+{
+  "style": "Instrumental symphonic orchestral, no vocals, no singing, 96 BPM, full string section, brass, timpani, woodwinds, heroic and expansive, sweeping cinematic dynamics, large concert hall recording, inspired by the majestic hymn-like spirit and imagery of “Ode to the Yellow River,” with a broad solemn Chinese symphonic theme, expansive string waves evoking the mighty Yellow River, noble brass chorale passages, rolling timpani like river currents, reverent and heroic national spirit, grand and uplifting without being bombastic.",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "duration": 150,
+  "seed": 405060708,
+  "lm_seed": -1,
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "steps": 32,
+  "plan_retries": 2,
+  "peak_clip": 10,
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "repetition_penalty": 1.25,
+    "top_p": 0.92,
+    "top_k": 60,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  },
+  "abc_sampling": {
+    "temperature": 0.7,
+    "max_tokens": 4096
+  },
+  "export_semantic": false,
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1,
+      "ar_scale": 1,
+      "nar_scale": 0
+    }
+  ]
+}

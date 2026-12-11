@@ -1,0 +1,36 @@
+{
+  "style": "Instrumental light music, no vocals, no singing, 88 BPM, acoustic guitar, soft piano, light strings, gentle marimba, cheerful and breezy, easy-listening, warm clean studio recording, with gentle natural flowing-water sounds softly blended in the background, not overpowering the instruments.",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "duration": 90,
+  "seed": 88990011,
+  "lm_seed": -1,
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "steps": 32,
+  "plan_retries": 2,
+  "peak_clip": 10,
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "repetition_penalty": 1.2,
+    "top_p": 0.9,
+    "top_k": 50,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  },
+  "abc_sampling": {
+    "temperature": 0.7,
+    "max_tokens": 4096
+  },
+  "export_semantic": false,
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1,
+      "ar_scale": 1,
+      "nar_scale": 0
+    }
+  ]
+}

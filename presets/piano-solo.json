@@ -1,0 +1,29 @@
+{
+  "_label": "钢琴曲 · 独奏",
+  "_note": "钢琴独奏。纯器乐走 yue2-instrumental adapter，歌词只保留段落标签（Vocal 声部为休止）。低温采样让旋律更稳、少跑调；BPM 写进 style 且 abc 留空才会生效。",
+  "style": "Instrumental solo piano, no vocals, no singing, 72 BPM, grand piano, lyrical singing melody, delicate rubato, soft pedal, intimate concert hall recording",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "duration": 90.0,
+  "seed": 20261211,
+  "semantic_sampling": {
+    "temperature": 0.85,
+    "top_p": 0.9,
+    "top_k": 40,
+    "repetition_penalty": 1.2,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

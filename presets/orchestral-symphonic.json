@@ -1,0 +1,29 @@
+{
+  "_label": "交响乐 · 史诗",
+  "_note": "交响乐 / 大编制管弦。乐器标签一次给全（弦乐、铜管、定音鼓、木管），织体写 sweeping / heroic 引导段落起伏。时长 150 秒给足发展部。",
+  "style": "Instrumental symphonic orchestral, no vocals, no singing, 96 BPM, full string section, brass, timpani, woodwinds, heroic and expansive, sweeping cinematic dynamics, large concert hall recording",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "duration": 150.0,
+  "seed": 405060708,
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.92,
+    "top_k": 60,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

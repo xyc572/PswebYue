@@ -1,0 +1,29 @@
+{
+  "_label": "爵士器乐 · 摇摆",
+  "_note": "爵士器乐小乐队。swing feel / walking bass / brushed drums 是能被模型识别的节奏与织体标签；温度略高留即兴空间。",
+  "style": "Instrumental jazz combo, no vocals, no singing, 120 BPM, walking double bass, brushed drums, warm electric piano, muted trumpet, swing feel, relaxed late-night club recording",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "duration": 120.0,
+  "seed": 11235813,
+  "semantic_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 100,
+    "repetition_penalty": 1.2,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

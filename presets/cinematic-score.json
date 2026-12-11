@@ -1,0 +1,29 @@
+{
+  "_label": "影视配乐 · 氛围",
+  "_note": "影视配乐。gradual build / tense then tender 引导情绪曲线，wide reverberant scoring stage 定空间感。与交响乐预设的区别是更偏氛围铺陈、少主题旋律推进。",
+  "style": "Instrumental cinematic film score, no vocals, no singing, 84 BPM, string ensemble, low brass, piano, subtle percussion, gradual build, tense then tender, wide reverberant scoring stage",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "duration": 150.0,
+  "seed": 31415926,
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.92,
+    "top_k": 60,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

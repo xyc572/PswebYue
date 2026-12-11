@@ -1,0 +1,22 @@
+{
+  "abc": "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=76\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Em\n% intro\nV: Vocal\nz12\"Em\"z4|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\nV: Ins\nz12E,zE,E,|E,2E,G,B,EGBF4G4|E6B,8z2|E,2E,G,B,EGBF4G4|\nV: Vocal\n\"Cmaj7\"z16|\nV: Ins\nE12-E3B,|\n% verse\nV: Vocal\n\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\nV: Ins\nB4zAB2A2G3FE2|E4z8zEB2|BB2B3B2A2z4zB,|EG2G2G3A2G2F2E2|\nV: Vocal\n\"Am7\"z16|\"B7\"z16|\nV: Ins\nE4z8z2B,B,-|B,2z12z2|\n% outro\nV: Vocal\n\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\nV: Ins\nE,2E,G,B,EGBF4G4|E6B,8z2|E,2E,G,B,EGBF4G4|E16|\nV: Vocal\n\"Cmaj7\"z16|\nV: Ins\nZ|\n",
+  "cot": "full",
+  "cfg_scale": 1.7,
+  "companion_scale": 0.6,
+  "seed": 3740363146,
+  "output_format": "wav32",
+  "semantic_sampling": {
+    "temperature": 0.85,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  },
+  "_label": "翻唱 · 粤语填词",
+  "_group": "翻唱",
+  "_note": "同一段 abc 谱面改填粤语词。语言靠 style 的 Cantonese / Cantopop 标签（引擎放进 [Tags] 段）+ 粤语口语字（唔/佢/咗/嘅/冇/返嚟）；粤语声调多，CFG 提到 1.7、语义温度降到 0.85 更贴词。abc 与基准一致。",
+  "style": "Cantonese Cantopop ballad, clear gentle female vocal, Cantonese lyrics, 76 BPM, piano, warm strings, intimate studio recording",
+  "lyrics": "[Intro]\n\n[Verse]\n街灯照住长长嘅巷\n我仲企喺嗰盏灯下\n你讲过会返嚟嘅夜晚\n得返风声陪我讲嘢\n摊开封信啲字都淡咗\n冇人再问我返唔返嚟\n\n[Outro]\n灯仲未熄\n门仲半掩\n嗰个人\n几时返嚟",
+  "duration": 90.0
+}

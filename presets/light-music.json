@@ -1,0 +1,29 @@
+{
+  "_label": "轻音乐 · 治愈",
+  "_note": "轻音乐 / easy listening。乐器偏原声小编制，情绪 cheerful and breezy，避免与史诗/紧张类标签混用。短时长配少量段落标签即可。",
+  "style": "Instrumental light music, no vocals, no singing, 88 BPM, acoustic guitar, soft piano, light strings, gentle marimba, cheerful and breezy, easy-listening, warm clean studio recording",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "duration": 90.0,
+  "seed": 88990011,
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.2,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

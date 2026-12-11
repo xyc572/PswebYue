@@ -1,0 +1,37 @@
+{
+  "id": "yue2-instrumental",
+  "engine": "yue2-cpp",
+  "name": {
+    "en": "Instrumental",
+    "ja": "インストゥルメンタル",
+    "ko": "인스트루멘털",
+    "pt": "Instrumental",
+    "ru": "Инструментал",
+    "zh": "纯音乐"
+  },
+  "description": {
+    "en": "Songs without vocals. Write [instrumental] or only section tags such as [intro] [verse] [chorus] in the lyrics; the score mode works best.",
+    "ja": "ボーカルなしの曲。歌詞に [instrumental] か [intro] [verse] [chorus] などのセクションタグだけを書きます。スコアモードで最もよく機能します。",
+    "ko": "보컬 없는 곡. 가사에 [instrumental] 또는 [intro] [verse] [chorus] 같은 섹션 태그만 적으세요. 악보 모드에서 가장 잘 동작합니다.",
+    "pt": "Músicas sem voz. Escrever [instrumental] ou só etiquetas de secção como [intro] [verse] [chorus] na letra; o modo de partitura funciona melhor.",
+    "ru": "Песни без вокала. В текст впишите [instrumental] или только теги частей: [intro] [verse] [chorus]. Лучше всего работает с партитурой.",
+    "zh": "无人声的歌曲。在歌词中写 [instrumental] 或只写段落标签，如 [intro] [verse] [chorus]；配合乐谱模式效果最佳。"
+  },
+  "kind": "composition",
+  "trigger": null,
+  "author": "Mothersuperior",
+  "page": "https://huggingface.co/Mothersuperior/YuE2-instrumental-cot-full-loras",
+  "scales": {
+    "ar": 1.0
+  },
+  "range": null,
+  "model": null,
+  "slots": [
+    "ar"
+  ],
+  "origin": {
+    "type": "catalog",
+    "catalog_id": "yue2-instrumental"
+  },
+  "created_at": "1795192349"
+}

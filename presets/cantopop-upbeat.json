@@ -1,0 +1,21 @@
+{
+  "_label": "粤语中快板 · 男声",
+  "_note": "粤语中快板 / 港式 city pop。108 BPM 写进 style，abc 留空才会生效；歌词用粤语口语，副歌逐字重复想做粤曲/粤剧唱腔，可把 style 的 Cantopop 换成 Cantonese opera 并加 guzheng / pipa，同时把速度降到 60-70 BPM。",
+  "style": "Cantonese Cantopop, bright male vocal, carefree and lively, 108 BPM, electric guitar, driving bass, crisp drums, bright synth pad, 1980s Hong Kong city pop, energetic live band recording",
+  "lyrics": "[Verse 1]\n朝早搭车穿过弥敦道\n收音机播住旧嘅歌\n同事问我今晚去边\n我话 去边都得 最紧要快乐\n\n[Verse 2]\n落雨就撑把伞慢慢行\n霓虹跌咗落地上\n唔使急 唔使慌\n呢座城识得等我哋\n\n[Chorus]\n行啦 一路向前行\n风都吹唔散我哋嘅笑声\n几多弯 几多盏灯\n今日嘅事 今日唱到尽\n\n[Chorus]\n行啦 一路向前行\n风都吹唔散我哋嘅笑声\n几多弯 几多盏灯\n今日嘅事 今日唱到尽\n\n[Outro]\n天光啦\n再嚟过",
+  "abc": "",
+  "cot": "full",
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "duration": 120.0,
+  "seed": 99001122,
+  "cfg_scale": 1.7,
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.92,
+    "top_k": 60,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

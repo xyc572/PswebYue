@@ -1,0 +1,29 @@
+{
+  "_label": "电子音乐 · 律动",
+  "_note": "电子器乐。four-on-the-floor / arpeggiated pluck / analog synth bass 用来锁定律动与音色；124 BPM 属常见 house 区间。若想更硬可把 style 的 clean mix 换成 driving。",
+  "style": "Instrumental electronic, no vocals, no singing, 124 BPM, analog synth bass, warm pad, crisp drum machine, arpeggiated pluck, steady four-on-the-floor groove, wide stereo clean mix",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n\n[Outro]",
+  "abc": "",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "output_format": "wav32",
+  "adapters": [
+    {
+      "name": "yue2-instrumental",
+      "scale": 1.0,
+      "ar_scale": 1.0,
+      "nar_scale": 0.0
+    }
+  ],
+  "duration": 120.0,
+  "seed": 77700123,
+  "semantic_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 100,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  }
+}

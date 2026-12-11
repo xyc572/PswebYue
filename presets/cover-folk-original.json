@@ -1,0 +1,22 @@
+{
+  "abc": "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=76\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Em\n% intro\nV: Vocal\nz12\"Em\"z4|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\nV: Ins\nz12E,zE,E,|E,2E,G,B,EGBF4G4|E6B,8z2|E,2E,G,B,EGBF4G4|\nV: Vocal\n\"Cmaj7\"z16|\nV: Ins\nE12-E3B,|\n% verse\nV: Vocal\n\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\nV: Ins\nB4zAB2A2G3FE2|E4z8zEB2|BB2B3B2A2z4zB,|EG2G2G3A2G2F2E2|\nV: Vocal\n\"Am7\"z16|\"B7\"z16|\nV: Ins\nE4z8z2B,B,-|B,2z12z2|\n% outro\nV: Vocal\n\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\"Em\"z8\"D6\"z8|\"Cmaj7\"z16|\nV: Ins\nE,2E,G,B,EGBF4G4|E6B,8z2|E,2E,G,B,EGBF4G4|E16|\nV: Vocal\n\"Cmaj7\"z16|\nV: Ins\nZ|\n",
+  "cot": "full",
+  "cfg_scale": 1.6,
+  "companion_scale": 0.6,
+  "seed": 3740363146,
+  "output_format": "wav32",
+  "semantic_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.25,
+    "min_tokens": 200,
+    "max_tokens": 9000
+  },
+  "_label": "翻唱 · 原曲民谣（基准）",
+  "_group": "翻唱",
+  "_note": "翻唱组基准。abc 固定一段谱面（Em / 4/4 / 76 BPM，intro-verse-outro 和弦进行 + 器乐声部），引擎因此跳过写谱阶段，只按谱面演唱。另两个翻唱预设共用完全相同的 abc、seed 与参数，只换 style 和 lyrics —— 用来 A/B 同一曲调的不同演绎。",
+  "style": "Mandarin Chinese folk ballad, gentle female vocal, clear diction, longing and tender, 76 BPM, acoustic guitar, soft erhu, sparse fingerpicked arrangement, warm intimate recording",
+  "lyrics": "[Intro]\n\n[Verse]\n晚风吹过村口的老槐树\n我把心事藏进蓝布裙\n一盏灯亮到夜深的时候\n梦里有人轻轻喊我名\n山路弯弯绕过几道田埂\n野花开了又落到清晨\n\n[Outro]\n风还在吹\n门还半掩\n梦里的人\n何时靠岸",
+  "duration": 90.0
+}

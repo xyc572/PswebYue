@@ -1,0 +1,17 @@
+# PswebYue — 版本控制只收源码、预设与配置；二进制运行资产本地自持
+# engine/ 854MB、models/ 5.2GB、adapters/*.safetensors 134MB、samples/*.wav 192MB
+# 合计约 6.4GB，最大单文件 3.8GB，远超 GitHub 单文件 100MB 硬上限，不入库。
+# clone 本仓库后需按 README 6.6 自行放置这些目录，项目仍是完全本地独立运行。
+
+engine/
+models/
+*.safetensors
+*.gguf
+samples/*.wav
+
+# 运行时 / 临时产物
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
