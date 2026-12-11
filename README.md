@@ -252,7 +252,7 @@ E:\PswebYue\
   samples\           # 实测样例音频
 ```
 
-本地服务**始终读取 `app\index.html`**；根目录那份只是给 GitHub Pages 用的发布副本，多一行「在线预览模式」提示。改动界面后记得同步两份。根目录下的 `index.html` 在 GitHub 仓库文件列表里排在 `README.md` 上方，启用 Pages 后即成为站点首页。
+本地服务**始终读取 `app\index.html`**；根目录那份只是给 GitHub Pages 用的发布副本，多一行「在线预览模式」提示。改动界面后记得同步两份。根目录的 `index.html` 与 `README.md` 并列，启用 Pages 后即为站点首页；仓库右上角 About 的 Website 链接与 README 顶部入口都指向它。
 
 关键文件已用 sha256 与源目录比对一致（`yue-server.exe`、`ggml-vulkan.dll`、`YuE2-3B-Q8_0.gguf` MATCH）；运行期日志中 `YuE2-Studio` 出现 0 次。
 
