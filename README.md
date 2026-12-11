@@ -1,5 +1,7 @@
 # PswebYue 操作手册
 
+> **在线界面（GitHub Pages）**：<https://xyc572.github.io/PswebYue/> —— 打开即是本项目的 `index.html` 界面，位于仓库 README 之上。在线版只展示界面，生成 / 试听 / 预设需要本机运行 `start.bat` 后访问 `http://127.0.0.1:8765`。
+
 本地独立运行的 YuE2 提示词实验台：写一段风格描述 + 歌词，生成一首歌。不改模型权重，只调提示词写法与生成参数。
 
 - **根目录**：`E:\PswebYue`，引擎 / 模型 / 适配器全在本目录，**运行期不依赖 `E:\YuE2-Studio`**
@@ -238,6 +240,8 @@ python app\server.py --engine-port 18087 --port 8765
 ```
 E:\PswebYue\
   README.md          # 本手册
+  index.html         # 根目录副本：GitHub Pages 在线界面（= app\index.html + 顶部一行预览提示）
+  .nojekyll          # 禁用 Jekyll，保证 index.html 原样发布
   start.bat          # 一键启动「引擎 + 前端」
   engine\            # 854 MB：yue-server.exe + DLL + cuda12/cuda13 + cublas + runtime.json
   models\            # 5.2 GB：YuE2-3B-Q8_0 / YuE2-Vae-F32 / nar_lora_joint_v9 / MERT / SheetSage2
@@ -248,9 +252,11 @@ E:\PswebYue\
   samples\           # 实测样例音频
 ```
 
+本地服务**始终读取 `app\index.html`**；根目录那份只是给 GitHub Pages 用的发布副本，多一行「在线预览模式」提示。改动界面后记得同步两份。根目录下的 `index.html` 在 GitHub 仓库文件列表里排在 `README.md` 上方，启用 Pages 后即成为站点首页。
+
 关键文件已用 sha256 与源目录比对一致（`yue-server.exe`、`ggml-vulkan.dll`、`YuE2-3B-Q8_0.gguf` MATCH）；运行期日志中 `YuE2-Studio` 出现 0 次。
 
-> **从 GitHub clone 时请注意**：仓库只含上表中的 `README.md`、`start.bat`、`app\`、`presets\` 以及小体积配置 / 样例（约 150 KB）。`engine\`、`models\`、`adapters\*.safetensors`、`samples\*.wav` 共约 **6.4 GB**（最大单文件 3.63 GB），超过 GitHub 单文件 100 MB 硬上限，已由 `.gitignore` 排除，需按下表自行下载放置后才能运行 `start.bat`。路径全部相对项目根目录，补齐后依然是「完全本地独立、不依赖 YuE2-Studio」的运行方式。
+> **从 GitHub clone 时请注意**：仓库只含上表中的 `README.md`、`index.html`、`start.bat`、`app\`、`presets\` 以及小体积配置 / 样例（约 200 KB）。`engine\`、`models\`、`adapters\*.safetensors`、`samples\*.wav` 共约 **6.4 GB**（最大单文件 3.63 GB），超过 GitHub 单文件 100 MB 硬上限，已由 `.gitignore` 排除，需按下表自行下载放置后才能运行 `start.bat`。路径全部相对项目根目录，补齐后依然是「完全本地独立、不依赖 YuE2-Studio」的运行方式。
 
 **二进制资产下载清单**（按 `start.bat` 实际加载顺序；标「可选」的不影响生成歌曲）：
 
